@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frescolino — Lavanderia & Stireria</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --sky:     #2d9cdb;
+  --sky-hi:  #56b4f0;
+  --sky-low: #e8f5fd;
+  --mint:    #27ae8f;
+  --mint-hi: #2ec4a0;
+  --foam:    #f0faff;
+  --white:   #ffffff;
+  --ink:     #0f1b2d;
+  --mid:     #4a6275;
+  --soft:    #8ca8bc;
+  --light:   #f4f8fb;
+  --bubble:  #dff0fa;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+/* ══ WA FLOAT ══ */
+.wa-float{position:fixed;bottom:1.8rem;right:1.8rem;z-index:999;
+  display:flex;align-items:center;gap:.6rem;background:#25D366;color:#fff;
+  padding:.75rem 1.3rem .75rem 1rem;border-radius:50px;text-decoration:none;
+  font-size:.78rem;font-weight:700;letter-spacing:.06em;
+  box-shadow:0 6px 24px rgba(37,211,102,.4);transition:all .3s;
+  animation:waPulse 2.5s ease infinite;}
+.wa-float:hover{background:#20b558;transform:translateY(-3px);animation:none;}
+.wa-float svg{width:20px;height:20px;flex-shrink:0;}
+@keyframes waPulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.4)}50%{box-shadow:0 6px 36px rgba(37,211,102,.65)}}
+@media(max-width:480px){.wa-float{padding:.75rem;border-radius:50%;}.wa-float span{display:none;}}
+
+/* ══ TOPBAR ══ */
+.topbar{background:var(--sky);padding:.5rem 5%;display:flex;justify-content:center;align-items:center;gap:2rem;overflow:hidden;}
+.topbar-item{font-size:.72rem;font-weight:600;letter-spacing:.1em;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:.4rem;white-space:nowrap;}
+.topbar-sep{color:rgba(255,255,255,.3);}
+
+/* ══ NAV ══ */
+nav{position:sticky;top:0;z-index:300;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(45,156,219,.12);height:70px;padding:0 5%;
+  display:flex;justify-content:space-between;align-items:center;}
+.nav-logo{display:flex;align-items:center;gap:.75rem;}
+.logo-icon{width:38px;height:38px;background:var(--sky);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.logo-text{font-size:1.35rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;}
+.logo-text span{color:var(--sky);}
+.nav-links{display:flex;gap:.2rem;list-style:none;align-items:center;}
+.nav-links a{text-decoration:none;color:var(--mid);font-size:.82rem;font-weight:600;
+  padding:.45rem .85rem;border-radius:8px;letter-spacing:.02em;transition:all .25s;}
+.nav-links a:hover{background:var(--sky-low);color:var(--sky);}
+.btn-nav-cta{background:var(--sky)!important;color:#fff!important;border-radius:8px!important;}
+.btn-nav-cta:hover{background:var(--sky-hi)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--ink);border-radius:2px;}
+.mobile-menu{display:none;position:fixed;inset:0;background:#fff;z-index:200;
+  flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-size:2rem;font-weight:800;text-decoration:none;color:var(--ink);transition:color .3s;}
+.mobile-menu a:hover{color:var(--sky);}
+.mobile-close{position:absolute;top:1.5rem;right:5%;background:none;border:none;
+  font-size:1.5rem;cursor:pointer;color:var(--mid);}
+
+/* ══ HERO ══ */
+.hero{background:linear-gradient(135deg,var(--sky) 0%,#1a7db8 100%);
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:70px;}
+/* bubbles */
+.hero::before,.hero::after{content:'';position:absolute;border-radius:50%;pointer-events:none;}
+.hero::before{width:600px;height:600px;background:rgba(255,255,255,.06);top:-200px;right:-150px;}
+.hero::after{width:300px;height:300px;background:rgba(255,255,255,.06);bottom:-80px;left:10%;}
+.bubble-1,.bubble-2,.bubble-3{position:absolute;border-radius:50%;pointer-events:none;
+  background:rgba(255,255,255,.05);animation:floatBubble 8s ease-in-out infinite;}
+.bubble-1{width:180px;height:180px;top:20%;right:35%;animation-delay:0s;}
+.bubble-2{width:100px;height:100px;bottom:25%;right:20%;animation-delay:3s;}
+.bubble-3{width:60px;height:60px;top:60%;left:25%;animation-delay:5s;}
+@keyframes floatBubble{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-20px) scale(1.05)}}
+.hero-inner{max-width:1300px;margin:0 auto;padding:0 6%;
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;width:100%;}
+.hero-text{position:relative;z-index:2;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+  padding:.35rem 1rem;border-radius:20px;margin-bottom:1.5rem;
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;
+  animation:fadeUp .7s ease both;}
+.hero h1{font-size:clamp(2.8rem,5.5vw,5.5rem);font-weight:800;line-height:1.05;
+  color:#fff;margin-bottom:1.2rem;letter-spacing:-.03em;
+  animation:fadeUp .7s .12s ease both;}
+.hero h1 em{font-style:italic;font-weight:300;display:block;color:rgba(255,255,255,.75);}
+.hero p{font-size:1.05rem;font-weight:300;color:rgba(255,255,255,.7);line-height:1.9;
+  max-width:440px;margin-bottom:2rem;animation:fadeUp .7s .24s ease both;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;animation:fadeUp .7s .36s ease both;}
+.btn-white{background:#fff;color:var(--sky);padding:.9rem 2rem;border:none;border-radius:10px;
+  font-size:.85rem;font-weight:700;letter-spacing:.04em;cursor:pointer;
+  text-decoration:none;display:inline-block;transition:all .3s;}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.15);}
+.btn-outline-w{background:transparent;color:#fff;padding:.9rem 1.8rem;
+  border:2px solid rgba(255,255,255,.4);border-radius:10px;
+  font-size:.85rem;font-weight:600;cursor:pointer;text-decoration:none;
+  display:inline-block;transition:all .3s;}
+.btn-outline-w:hover{border-color:#fff;background:rgba(255,255,255,.1);}
+.btn-wa-h{display:inline-flex;align-items:center;gap:.5rem;background:#25D366;color:#fff;
+  padding:.9rem 1.6rem;border:none;border-radius:10px;font-size:.85rem;font-weight:700;
+  cursor:pointer;text-decoration:none;transition:all .3s;}
+.btn-wa-h svg{width:18px;height:18px;}
+.btn-wa-h:hover{background:#20b558;transform:translateY(-3px);}
+.hero-img-wrap{position:relative;z-index:2;animation:fadeUp .7s .2s ease both;}
+.hero-img{width:100%;height:520px;object-fit:cover;border-radius:20px;display:block;
+  box-shadow:0 40px 80px rgba(0,0,0,.25);}
+.hero-float-1{position:absolute;bottom:-1.5rem;left:-2rem;background:#fff;
+  border-radius:14px;padding:1rem 1.2rem;
+  box-shadow:0 16px 48px rgba(0,0,0,.15);display:flex;align-items:center;gap:.8rem;}
+.hf-icon{width:40px;height:40px;background:var(--mint);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.hf-val{font-size:1.3rem;font-weight:800;color:var(--ink);line-height:1;}
+.hf-lbl{font-size:.7rem;font-weight:500;color:var(--soft);}
+.hero-float-2{position:absolute;top:1.5rem;right:-1.5rem;background:var(--mint);
+  border-radius:12px;padding:.8rem 1.1rem;color:#fff;
+  box-shadow:0 10px 30px rgba(39,174,143,.4);}
+.hf2-txt{font-size:.75rem;font-weight:700;letter-spacing:.04em;}
+
+/* ══ STATS STRIP ══ */
+.stats{background:var(--foam);border-top:1px solid var(--bubble);border-bottom:1px solid var(--bubble);
+  padding:2.5rem 5%;display:flex;justify-content:space-around;flex-wrap:wrap;gap:2rem;
+  max-width:100%;margin:0;}
+.stat{text-align:center;}
+.stat-num{font-size:2.5rem;font-weight:800;color:var(--sky);line-height:1;letter-spacing:-.03em;}
+.stat-lbl{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:.3rem;}
+
+/* ══ SERVIZI ══ */
+.servizi{padding:6rem 5%;max-width:1300px;margin:0 auto;}
+.sec-tag{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--mint);display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem;}
+.sec-tag::before{content:'';width:24px;height:2px;background:var(--mint);border-radius:2px;}
+.sec-title{font-size:clamp(2rem,4vw,3.5rem);font-weight:800;letter-spacing:-.03em;
+  color:var(--ink);line-height:1.1;margin-bottom:.6rem;}
+.sec-title span{color:var(--sky);}
+.sec-sub{font-size:.95rem;font-weight:300;color:var(--mid);max-width:500px;line-height:1.8;margin-bottom:3.5rem;}
+.serv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;}
+.serv-card{background:var(--white);border:2px solid transparent;border-radius:16px;
+  padding:2rem 1.5rem;transition:all .35s;cursor:pointer;
+  box-shadow:0 2px 16px rgba(45,156,219,.06);}
+.serv-card:hover{border-color:var(--sky);transform:translateY(-6px);
+  box-shadow:0 16px 40px rgba(45,156,219,.14);}
+.serv-icon-wrap{width:54px;height:54px;border-radius:14px;background:var(--sky-low);
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  margin-bottom:1.2rem;transition:background .3s;}
+.serv-card:hover .serv-icon-wrap{background:var(--sky);filter:drop-shadow(0 4px 12px rgba(45,156,219,.4));}
+.serv-card h3{font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:.5rem;}
+.serv-card p{font-size:.84rem;font-weight:400;color:var(--mid);line-height:1.7;}
+.serv-price{margin-top:1rem;font-size:.88rem;font-weight:700;color:var(--sky);}
+
+/* ══ COME FUNZIONA ══ */
+.funziona{background:var(--foam);padding:6rem 5%;}
+.funziona-inner{max-width:1200px;margin:0 auto;}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:4rem;position:relative;}
+.steps-grid::before{content:'';position:absolute;top:28px;left:14%;right:14%;height:2px;
+  background:linear-gradient(90deg,var(--sky) 0%,var(--mint) 100%);opacity:.25;z-index:0;}
+.step-box{text-align:center;position:relative;z-index:1;}
+.step-circle{width:56px;height:56px;border-radius:50%;background:var(--sky);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;
+  font-size:1.2rem;font-weight:800;color:#fff;position:relative;
+  box-shadow:0 6px 20px rgba(45,156,219,.35);}
+.step-circle::after{content:'';position:absolute;inset:-4px;border-radius:50%;
+  border:2px solid rgba(45,156,219,.25);}
+.step-box h4{font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;}
+.step-box p{font-size:.84rem;font-weight:400;color:var(--mid);line-height:1.7;}
+
+/* ══ BEFORE/AFTER GALLERIA ══ */
+.galleria{padding:5rem 0;background:var(--ink);overflow:hidden;}
+.gal-header{padding:0 5%;margin-bottom:2rem;}
+.gal-header .sec-title{color:#fff;}
+.gal-header .sec-tag{color:var(--sky-hi);}
+.gal-header .sec-tag::before{background:var(--sky-hi);}
+.gal-scroll{display:flex;gap:1rem;padding:0 5%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
+.gal-scroll::-webkit-scrollbar{display:none;}
+.gal-item{flex:0 0 clamp(250px,28vw,360px);height:clamp(280px,28vw,380px);
+  border-radius:12px;overflow:hidden;scroll-snap-align:start;}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block;
+  filter:brightness(.8) saturate(.9);transition:all .5s;}
+.gal-item:hover img{transform:scale(1.05);filter:brightness(.95) saturate(1.1);}
+
+/* ══ ABOUT ══ */
+.about{padding:6rem 5%;max-width:1300px;margin:0 auto;}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-imgs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.about-img-main{width:100%;height:400px;object-fit:cover;border-radius:14px;grid-column:1/-1;display:block;}
+.about-img-sm{width:100%;height:200px;object-fit:cover;border-radius:12px;display:block;}
+.about-text .sec-tag{color:var(--sky);}
+.about-text .sec-tag::before{background:var(--sky);}
+.about-text .sec-title span{color:var(--sky);}
+.about-text p{font-size:.95rem;font-weight:300;color:var(--mid);line-height:2;margin-top:1.2rem;}
+.pills{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem;}
+.pill{background:var(--sky-low);color:var(--sky);border:1px solid var(--bubble);
+  padding:.35rem .9rem;border-radius:20px;font-size:.75rem;font-weight:700;letter-spacing:.06em;}
+
+/* ══ PREZZI ══ */
+.prezzi{background:linear-gradient(135deg,#0f1b2d 0%,#1a3a5c 100%);padding:6rem 5%;}
+.prezzi-inner{max-width:1200px;margin:0 auto;}
+.prezzi-inner .sec-title{color:#fff;}
+.prezzi-inner .sec-tag{color:var(--sky-hi);}
+.prezzi-inner .sec-tag::before{background:var(--sky-hi);}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3.5rem;}
+.price-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;padding:2rem;transition:all .3s;position:relative;overflow:hidden;}
+.price-card.featured{background:var(--sky);border-color:var(--sky);
+  box-shadow:0 20px 60px rgba(45,156,219,.4);}
+.price-card.featured::before{content:'PIÙ SCELTO';position:absolute;top:1.2rem;right:1.2rem;
+  background:#fff;color:var(--sky);font-size:.6rem;font-weight:800;
+  letter-spacing:.12em;padding:.25rem .7rem;border-radius:20px;}
+.price-card:hover:not(.featured){background:rgba(255,255,255,.1);border-color:rgba(45,156,219,.5);transform:translateY(-4px);}
+.price-name{font-size:1rem;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:.6rem;
+  letter-spacing:.08em;text-transform:uppercase;}
+.price-card.featured .price-name{color:rgba(255,255,255,.8);}
+.price-val{font-size:3rem;font-weight:800;color:#fff;line-height:1;letter-spacing:-.04em;}
+.price-val sup{font-size:1.2rem;vertical-align:top;margin-top:.4rem;font-weight:600;}
+.price-period{font-size:.8rem;color:rgba(255,255,255,.5);margin-top:.2rem;}
+.price-card.featured .price-period{color:rgba(255,255,255,.7);}
+.price-divider{height:1px;background:rgba(255,255,255,.1);margin:1.5rem 0;}
+.price-card.featured .price-divider{background:rgba(255,255,255,.25);}
+.price-list{display:flex;flex-direction:column;gap:.6rem;list-style:none;}
+.price-list li{font-size:.85rem;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:.6rem;}
+.price-card.featured .price-list li{color:rgba(255,255,255,.85);}
+.price-list li::before{content:'✓';color:var(--mint-hi);font-weight:700;font-size:.9rem;}
+.price-card.featured .price-list li::before{color:#fff;}
+.btn-price{display:block;text-align:center;margin-top:1.5rem;padding:.85rem;border-radius:10px;
+  font-size:.82rem;font-weight:700;letter-spacing:.06em;text-decoration:none;transition:all .3s;border:none;cursor:pointer;}
+.btn-price-outline{background:transparent;color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.2);}
+.btn-price-outline:hover{background:rgba(255,255,255,.08);}
+.btn-price-white{background:#fff;color:var(--sky);font-family:'Plus Jakarta Sans',sans-serif;}
+.btn-price-white:hover{background:var(--sky-low);transform:translateY(-2px);}
+
+/* ══ PRENOTAZIONE FORM ══ */
+.prenota{padding:6rem 5%;max-width:1200px;margin:0 auto;}
+.prenota-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.prenota-text .sec-title span{color:var(--sky);}
+.prenota-text p{font-size:.95rem;font-weight:300;color:var(--mid);line-height:2;margin-top:1.2rem;}
+.contact-list{margin-top:1.8rem;display:flex;flex-direction:column;gap:.9rem;}
+.citem{display:flex;align-items:center;gap:.9rem;font-size:.9rem;color:var(--mid);}
+.citem-icon{width:36px;height:36px;background:var(--sky-low);border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.citem a{color:var(--sky);text-decoration:none;font-weight:600;}
+.form-box{background:var(--foam);border:1px solid var(--bubble);border-radius:16px;padding:2rem;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.ff{display:flex;flex-direction:column;gap:.4rem;}
+.ff.full{grid-column:1/-1;}
+.ff label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);}
+.ff input,.ff select,.ff textarea{
+  background:#fff;border:2px solid #e5edf4;color:var(--ink);
+  padding:.8rem 1rem;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.92rem;outline:none;transition:border-color .3s;}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--sky);}
+.ff textarea{resize:vertical;min-height:100px;}
+.btn-submit-sky{grid-column:1/-1;background:var(--sky);color:#fff;padding:1rem;
+  border:none;border-radius:10px;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.92rem;
+  letter-spacing:.04em;transition:all .3s;margin-top:.3rem;}
+.btn-submit-sky:hover{background:var(--sky-hi);transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(45,156,219,.35);}
+.btn-wa-form{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:.6rem;
+  background:#25D366;color:#fff;padding:1rem;border:none;border-radius:10px;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:.92rem;
+  text-decoration:none;transition:all .3s;}
+.btn-wa-form svg{width:20px;height:20px;}
+.btn-wa-form:hover{background:#20b558;transform:translateY(-2px);}
+.form-or{grid-column:1/-1;text-align:center;font-size:.78rem;font-weight:600;color:var(--soft);
+  display:flex;align-items:center;gap:.8rem;}
+.form-or::before,.form-or::after{content:'';flex:1;height:1px;background:#e5edf4;}
+
+/* ══ FOOTER ══ */
+footer{background:var(--ink);padding:4rem 5% 2rem;border-top:none;}
+.footer-inner{max-width:1300px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+  padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:2rem;}
+.f-logo{font-size:1.4rem;font-weight:800;color:#fff;display:block;margin-bottom:.3rem;}
+.f-logo span{color:var(--sky);}
+.f-sub{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);display:block;margin-bottom:1rem;}
+.f-brand p{font-size:.84rem;font-weight:300;color:rgba(255,255,255,.3);line-height:1.9;max-width:230px;}
+.f-col h4{font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.25);margin-bottom:1.1rem;}
+.f-col a{display:block;text-decoration:none;color:rgba(255,255,255,.4);
+  font-size:.87rem;font-weight:400;margin-bottom:.55rem;transition:color .25s;}
+.f-col a:hover{color:var(--sky-hi);}
+.footer-bottom{max-width:1300px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.f-copy{font-size:.7rem;color:rgba(255,255,255,.15);}
+.f-badge{background:rgba(45,156,219,.12);border:1px solid rgba(45,156,219,.2);
+  padding:.25rem .8rem;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(45,156,219,.5);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:1000px){.serv-grid{grid-template-columns:1fr 1fr;}.steps-grid{grid-template-columns:1fr 1fr;}.steps-grid::before{display:none;}.price-grid{grid-template-columns:1fr;max-width:420px;}.footer-inner{grid-template-columns:1fr 1fr;}}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:3rem;}.hero-img-wrap{display:none;}.about-inner{grid-template-columns:1fr;}.about-imgs{display:none;}.prenota-inner{grid-template-columns:1fr;gap:3rem;}}
+@media(max-width:768px){nav{padding:0 5%;}.nav-links{display:none;}.hamburger{display:flex;}.topbar-item:not(:first-child){display:none;}.topbar-sep{display:none;}.serv-grid{grid-template-columns:1fr;}.steps-grid{grid-template-columns:1fr 1fr;}.form-grid{grid-template-columns:1fr;}.ff.full{grid-column:1;}.btn-submit-sky,.btn-wa-form{grid-column:1;}.form-or{grid-column:1;}.footer-inner{grid-template-columns:1fr 1fr;}}
+@media(max-width:540px){.hero h1{font-size:2.8rem;}.hero-actions{flex-direction:column;}.steps-grid{grid-template-columns:1fr;}.footer-inner{grid-template-columns:1fr;}.footer-bottom{flex-direction:column;align-items:flex-start;}}
+</style>
+</head>
+<body>
+
+<!-- WA -->
+<a class="wa-float" href="https://wa.me/39333000000?text=Ciao!%20Vorrei%20informazioni%20sulla%20lavanderia" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.843L0 24l6.335-1.509A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.387l-.361-.214-3.741.981.998-3.648-.235-.374A9.818 9.818 0 1112 21.818z"/></svg>
+  <span>Scrivici su WhatsApp</span>
+</a>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span class="topbar-item">🚚 Ritiro e consegna a domicilio</span>
+  <span class="topbar-sep">·</span>
+  <span class="topbar-item">⏰ Pronto in 24h</span>
+  <span class="topbar-sep">·</span>
+  <span class="topbar-item">🌿 Prodotti eco-friendly</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">🧺</div>
+    <div class="logo-text">Fresco<span>lino</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#servizi">Servizi</a></li>
+    <li><a href="#funziona">Come funziona</a></li>
+    <li><a href="#prezzi">Prezzi</a></li>
+    <li><a href="#prenota" class="btn-nav-cta">Prenota</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu">
+  <button class="mobile-close" onclick="document.querySelector('.mobile-menu').classList.remove('open')">✕</button>
+  <a href="#servizi" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Servizi</a>
+  <a href="#funziona" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Come funziona</a>
+  <a href="#prezzi" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Prezzi</a>
+  <a href="#prenota" onclick="document.querySelector('.mobile-menu').classList.remove('open')">Prenota</a>
+  <a href="https://wa.me/39333000000" target="_blank" style="color:#25D366;">WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="bubble-1"></div><div class="bubble-2"></div><div class="bubble-3"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">🫧 Lavanderia & Stireria Premium</div>
+      <h1>I tuoi vestiti,<br><em>freschi e perfetti.</em></h1>
+      <p>Ritiriamo a casa tua, laviamo con cura e riconsegniamo profumati e stirati. Facile, veloce, affidabile.</p>
+      <div class="hero-actions">
+        <a href="#prenota" class="btn-white">📅 Prenota il ritiro</a>
+        <a class="btn-wa-h" href="https://wa.me/39333000000?text=Ciao!%20Vorrei%20prenotare%20un%20ritiro" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.843L0 24l6.335-1.509A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.387l-.361-.214-3.741.981.998-3.648-.235-.374A9.818 9.818 0 1112 21.818z"/></svg>
+          WhatsApp
+        </a>
+        <a href="#prezzi" class="btn-outline-w">Vedi i prezzi</a>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <img class="hero-img" src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=900&auto=format&fit=crop&q=85" alt="Lavanderia" loading="eager">
+      <div class="hero-float-1">
+        <div class="hf-icon">⚡</div>
+        <div><div class="hf-val">24h</div><div class="hf-lbl">Consegna express</div></div>
+      </div>
+      <div class="hero-float-2"><div class="hf2-txt">🌿 Eco-friendly</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">4.800+</div><div class="stat-lbl">Clienti soddisfatti</div></div>
+  <div class="stat"><div class="stat-num">24h</div><div class="stat-lbl">Consegna express</div></div>
+  <div class="stat"><div class="stat-num">98%</div><div class="stat-lbl">Soddisfazione</div></div>
+  <div class="stat"><div class="stat-num">12</div><div class="stat-lbl">Anni di attività</div></div>
+</div>
+
+<!-- SERVIZI -->
+<section class="servizi" id="servizi">
+  <div class="sec-tag">Cosa facciamo</div>
+  <h2 class="sec-title">I nostri <span>servizi.</span></h2>
+  <p class="sec-sub">Dal lavaggio quotidiano ai capi delicati, dalla stireria al lavaggio a secco. Tutto con cura artigianale.</p>
+  <div class="serv-grid">
+    <div class="serv-card">
+      <div class="serv-icon-wrap">👕</div>
+      <h3>Lavaggio & Stiratura</h3>
+      <p>Capi ordinari, camicie, pantaloni. Lavati con detersivi professionali e stirati perfettamente.</p>
+      <div class="serv-price">da €2,50 / capo</div>
+    </div>
+    <div class="serv-card">
+      <div class="serv-icon-wrap">🥼</div>
+      <h3>Lavaggio a Secco</h3>
+      <p>Abiti eleganti, cappotti, capi delicati in lana e seta. Trattamento professionale garantito.</p>
+      <div class="serv-price">da €8,00 / capo</div>
+    </div>
+    <div class="serv-card">
+      <div class="serv-icon-wrap">🛏️</div>
+      <h3>Biancheria Casa</h3>
+      <p>Lenzuola, coperte, piumoni, tende e tovaglie. Igienizzati e consegnati piegati.</p>
+      <div class="serv-price">da €4,00 / pezzo</div>
+    </div>
+    <div class="serv-card">
+      <div class="serv-icon-wrap">🚚</div>
+      <h3>Ritiro a Domicilio</h3>
+      <p>Passiamo noi da te. Prenota online o su WhatsApp, ritiriamo e riconsegniamo nel giro di 24–48h.</p>
+      <div class="serv-price">Gratuito da €30</div>
+    </div>
+  </div>
+</section>
+
+<!-- COME FUNZIONA -->
+<section class="funziona" id="funziona">
+  <div class="funziona-inner">
+    <div class="sec-tag">Semplice come 1-2-3</div>
+    <h2 class="sec-title">Come <span>funziona.</span></h2>
+    <div class="steps-grid">
+      <div class="step-box">
+        <div class="step-circle">1</div>
+        <h4>Prenota il ritiro</h4>
+        <p>Online, per telefono o su WhatsApp. Scegli giorno e orario che preferisci.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-circle">2</div>
+        <h4>Ritiriamo da te</h4>
+        <p>Passiamo a casa tua con i sacchi Frescolino. Zero pensieri da parte tua.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-circle">3</div>
+        <h4>Laviamo con cura</h4>
+        <p>I tuoi capi vengono trattati con detersivi premium ed eco-friendly.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-circle" style="background:var(--mint);">4</div>
+        <h4>Riconsegniamo</h4>
+        <p>Freschi, profumati e stirati. Direttamente alla tua porta in 24–48h.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERIA -->
+<div class="galleria">
+  <div class="gal-header">
+    <div class="sec-tag">La nostra lavanderia</div>
+    <h2 class="sec-title">Pulito <span style="color:var(--sky-hi);">professionale.</span></h2>
+  </div>
+  <div class="gal-scroll">
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=500&auto=format&fit=crop&q=80" alt="" loading="lazy"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&auto=format&fit=crop&q=80" alt="" loading="lazy"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=500&auto=format&fit=crop&q=80" alt="" loading="lazy"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1567113463300-102a7eb3cb26?w=500&auto=format&fit=crop&q=80" alt="" loading="lazy"></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&auto=format&fit=crop&q=80" alt="" loading="lazy"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-inner">
+    <div class="about-imgs">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=900&auto=format&fit=crop&q=80" alt="Lavanderia" loading="lazy">
+      <img class="about-img-sm" src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=500&auto=format&fit=crop&q=80" alt="Stiratura" loading="lazy">
+      <img class="about-img-sm" src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=500&auto=format&fit=crop&q=80" alt="Consegna" loading="lazy">
+    </div>
+    <div class="about-text">
+      <div class="sec-tag">Chi siamo</div>
+      <h2 class="sec-title">Frescolino <span>dal 2012.</span></h2>
+      <p>Siamo una lavanderia a conduzione familiare nel cuore di Milano. In 12 anni abbiamo lavato, stirato e reso felici oltre 4.800 clienti.</p>
+      <p>Usiamo solo detersivi professionali certificati, macchinari di ultima generazione e processi eco-sostenibili. I tuoi capi sono in buone mani.</p>
+      <div class="pills">
+        <span class="pill">🌿 Eco-friendly</span>
+        <span class="pill">⚡ Express 24h</span>
+        <span class="pill">🚚 Ritiro gratuito</span>
+        <span class="pill">💎 Capi delicati</span>
+        <span class="pill">♻️ Sacchi riutilizzabili</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREZZI -->
+<section class="prezzi" id="prezzi">
+  <div class="prezzi-inner">
+    <div class="sec-tag">Trasparenza totale</div>
+    <h2 class="sec-title">Prezzi chiari, <span style="color:var(--sky-hi);">nessuna sorpresa.</span></h2>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-name">Basic</div>
+        <div class="price-val"><sup>€</sup>2,50</div>
+        <div class="price-period">a capo</div>
+        <div class="price-divider"></div>
+        <ul class="price-list">
+          <li>Lavaggio standard</li>
+          <li>Asciugatura</li>
+          <li>Piegatura inclusa</li>
+          <li>Pronto in 48h</li>
+        </ul>
+        <a href="#prenota" class="btn-price btn-price-outline">Scegli Basic</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-name">Premium</div>
+        <div class="price-val"><sup>€</sup>4,90</div>
+        <div class="price-period">a capo</div>
+        <div class="price-divider"></div>
+        <ul class="price-list">
+          <li>Lavaggio premium</li>
+          <li>Stiratura professionale</li>
+          <li>Profumatore incluso</li>
+          <li>Pronto in 24h</li>
+          <li>Ritiro + consegna gratis</li>
+        </ul>
+        <button class="btn-price btn-price-white" onclick="window.location='#prenota'">Scegli Premium</button>
+      </div>
+      <div class="price-card">
+        <div class="price-name">Secco</div>
+        <div class="price-val"><sup>€</sup>8,00</div>
+        <div class="price-period">a capo</div>
+        <div class="price-divider"></div>
+        <ul class="price-list">
+          <li>Lavaggio a secco</li>
+          <li>Capi delicati & lana</li>
+          <li>Stiratura inclusa</li>
+          <li>Pronto in 48h</li>
+        </ul>
+        <a href="#prenota" class="btn-price btn-price-outline">Scegli Secco</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRENOTA -->
+<section class="prenota" id="prenota">
+  <div class="prenota-inner">
+    <div class="prenota-text">
+      <div class="sec-tag">Prenota ora</div>
+      <h2 class="sec-title">Inizia <span>subito.</span></h2>
+      <p>Compila il form oppure scrivici su WhatsApp. Il primo ritiro è gratuito e senza impegno. Passiamo noi da te!</p>
+      <div class="contact-list">
+        <div class="citem"><div class="citem-icon">📞</div><span><a href="tel:+390212345678">02 1234 5678</a> · Lun–Sab 8–19</span></div>
+        <div class="citem"><div class="citem-icon">💬</div><a href="https://wa.me/39333000000" target="_blank">WhatsApp sempre attivo</a></div>
+        <div class="citem"><div class="citem-icon">📍</div><span>Via del Bucato 22 · Milano + tutta la città</span></div>
+        <div class="citem"><div class="citem-icon">⏰</div><span>Ritiro dalle 8:00 alle 20:00</span></div>
+      </div>
+    </div>
+    <div class="form-box">
+      <div class="form-grid">
+        <div class="ff"><label>Nome</label><input type="text" placeholder="Mario Rossi"></div>
+        <div class="ff"><label>Telefono</label><input type="tel" placeholder="+39 333 000 0000"></div>
+        <div class="ff full"><label>Indirizzo di ritiro</label><input type="text" placeholder="Via Roma 1, Milano"></div>
+        <div class="ff"><label>Servizio</label>
+          <select><option>Lavaggio & Stiratura</option><option>Lavaggio a Secco</option><option>Biancheria Casa</option><option>Servizio Premium</option></select>
+        </div>
+        <div class="ff"><label>Data preferita</label><input type="date"></div>
+        <div class="ff full"><label>Note (facoltative)</label><textarea placeholder="Es: Ho capi delicati, abito formale per matrimonio..."></textarea></div>
+        <div class="form-or">oppure</div>
+        <a class="btn-wa-form" href="https://wa.me/39333000000?text=Ciao!%20Vorrei%20prenotare%20un%20ritiro%20per%20la%20lavanderia" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.118 1.528 5.843L0 24l6.335-1.509A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.034-1.387l-.361-.214-3.741.981.998-3.648-.235-.374A9.818 9.818 0 1112 21.818z"/></svg>
+          Prenota via WhatsApp
+        </a>
+        <button class="btn-submit-sky" onclick="alert('Prenotazione ricevuta! 🫧 Ti contatteremo a breve per confermare.')">Prenota il Ritiro</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="f-brand">
+      <span class="f-logo">Fresco<span>lino</span></span>
+      <span class="f-sub">Lavanderia & Stireria · Milano dal 2012</span>
+      <p>Laviamo con cura, consegniamo con un sorriso. Ogni giorno dal 2012.</p>
+    </div>
+    <div class="f-col"><h4>Servizi</h4>
+      <a href="#">Lavaggio & Stiratura</a><a href="#">Lavaggio a secco</a>
+      <a href="#">Biancheria casa</a><a href="#">Ritiro a domicilio</a>
+    </div>
+    <div class="f-col"><h4>Info</h4>
+      <a href="#">Chi siamo</a><a href="#">Prezzi</a>
+      <a href="#">FAQ</a><a href="#">Privacy Policy</a>
+    </div>
+    <div class="f-col"><h4>Contatti</h4>
+      <a href="tel:+390212345678">02 1234 5678</a>
+      <a href="https://wa.me/39333000000" target="_blank">WhatsApp</a>
+      <a href="mailto:ciao@frescolino.it">ciao@frescolino.it</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="f-copy">© 2025 Frescolino di Bianchi Anna — P.IVA 09876543210 · Via del Bucato 22, Milano</span>
+    <span class="f-badge">🌿 Eco Certified</span>
+  </div>
+</footer>
+
+</body>
+</html>
